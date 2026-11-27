@@ -1,0 +1,95 @@
+{
+  "settings": {
+    "ping_count": 5,
+    "dns_queries_per_domain": 2,
+    "timeout_seconds": 2.0,
+    "max_workers": 13
+  },
+  "test_domains": [
+    "store.steampowered.com",
+    "riotgames.com",
+    "activision.com",
+    "epicgames.com",
+    "playstation.com"
+  ],
+  "servers": [
+    {
+      "name": "Cloudflare",
+      "category": "Global",
+      "primary": "1.1.1.1",
+      "secondary": "1.0.0.1"
+    },
+    {
+      "name": "Google DNS",
+      "category": "Global",
+      "primary": "8.8.8.8",
+      "secondary": "8.8.4.4"
+    },
+    {
+      "name": "Quad9",
+      "category": "Global",
+      "primary": "9.9.9.9",
+      "secondary": "149.112.112.112"
+    },
+    {
+      "name": "OpenDNS",
+      "category": "Global",
+      "primary": "208.67.222.222",
+      "secondary": "208.67.220.220"
+    },
+    {
+      "name": "AdGuard DNS",
+      "category": "Global",
+      "primary": "94.140.14.14",
+      "secondary": "94.140.15.15"
+    },
+    {
+      "name": "Control D",
+      "category": "Global",
+      "primary": "76.76.2.0",
+      "secondary": "76.76.10.0"
+    },
+    {
+      "name": "Yandex DNS",
+      "category": "Global",
+      "primary": "77.88.8.8",
+      "secondary": "77.88.8.1"
+    },
+    {
+      "name": "Electro",
+      "category": "Gaming",
+      "primary": "78.157.42.100",
+      "secondary": "78.157.42.101"
+    },
+    {
+      "name": "Radar Game",
+      "category": "Gaming",
+      "primary": "10.202.10.10",
+      "secondary": "10.202.10.11"
+    },
+    {
+      "name": "403 Online",
+      "category": "Gaming",
+      "primary": "10.202.10.202",
+      "secondary": "10.202.10.102"
+    },
+    {
+      "name": "Shecan",
+      "category": "Gaming",
+      "primary": "178.22.122.100",
+      "secondary": "185.51.200.2"
+    },
+    {
+      "name": "Shelter",
+      "category": "Gaming",
+      "primary": "94.103.125.157",
+      "secondary": "94.103.125.158"
+    },
+    {
+      "name": "Begzar",
+      "category": "Gaming",
+      "primary": "185.55.226.26",
+      "secondary": "185.55.225.25"
+    }
+  ]
+}
