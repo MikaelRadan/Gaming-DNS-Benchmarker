@@ -1,5 +1,5 @@
-<p align="left">
-  <img src="images/MR_logo_clean.png" alt="MR Logo" width="64" />
+<p align="center">
+  <img src="images/MR_logo_clean.png" alt="MR Logo" width="85" />
 </p>
 
 # 🎮 Gaming DNS Benchmarker — Cross-Platform Latency & Stability Suite
