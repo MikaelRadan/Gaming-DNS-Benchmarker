@@ -34,6 +34,7 @@ def _get_output_root() -> Path:
 RESOURCE_ROOT = _get_resource_root()
 OUTPUT_ROOT = _get_output_root()
 DEFAULT_CONFIG = RESOURCE_ROOT / "config" / "dns_servers.json"
+DEFAULT_ICON = RESOURCE_ROOT / "images" / "app_icon.ico"
 DEFAULT_RESULTS_DIR = OUTPUT_ROOT / "results"
 
 # Crimson Noir / ROG palette (60% obsidian, 30% dark charcoal surfaces, 10% crimson accents)
@@ -104,6 +105,10 @@ class GamingDnsApp(ctk.CTk):
         self.minsize(1060, 680)
         self.configure(fg_color=THEME["bg"])
 
+        # Apply custom window & taskbar icon (re-applied after 250ms to override CTk default)
+        self._apply_icon()
+        self.after(250, self._apply_icon)
+
         self.results: list[ServerBenchmark] = []
         self.is_running = False
         self.total_servers = 0
@@ -113,6 +118,14 @@ class GamingDnsApp(ctk.CTk):
 
         self._load_metadata()
         self._build_ui()
+
+    def _apply_icon(self) -> None:
+        """Apply the custom .ico branding to the title bar and taskbar safely."""
+        if DEFAULT_ICON.exists():
+            try:
+                self.iconbitmap(str(DEFAULT_ICON))
+            except Exception:
+                pass
 
     def _load_metadata(self) -> None:
         """Read server and domain counts from config to display in the header."""
