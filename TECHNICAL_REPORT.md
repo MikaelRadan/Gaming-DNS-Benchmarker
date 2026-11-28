@@ -130,7 +130,9 @@ Raw latency alone is a poor predictor of online gaming experience—a steady `65
 
 ### 5.1 Standard Reachable Providers
 
-$$\text{Penalty} = (0.30 \times \text{Ping}_{\text{avg}}) + (1.50 \times \text{Jitter}) + (0.20 \times \text{Resolve}_{\text{avg}}) + (1.50 \times \text{PacketLoss}_{\%}) + (1.00 \times \text{DNSFailRate}_{\%})$$
+$$
+\text{Penalty} = (0.30 \times \text{Ping}_{\text{avg}}) + (1.50 \times \text{Jitter}) + (0.20 \times \text{Resolve}_{\text{avg}}) + (1.50 \times \text{PacketLoss}) + (1.00 \times \text{DNSFailRate})
+$$
 
 $$\text{Score} = \max\big(1.0,\ \text{round}(100.0 - \text{Penalty},\ 1)\big)$$
 
@@ -147,7 +149,9 @@ $$\text{Score} = \max\big(1.0,\ \text{round}(100.0 - \text{Penalty},\ 1)\big)$$
 * **Offline (`Score = 0.0`):** Assigned immediately when `dns.is_working` is `False` (zero successful DNS lookups), regardless of ICMP ping reachability.
 * **DNS Only (`ICMP Blocked`):** Hardened DNS resolvers sometimes drop ICMP echo packets while serving port 53 queries normally. Rather than misclassifying them as offline, the engine applies a dedicated fallback formula with a fixed `15.0`-point uncertainty offset:
 
-$$\text{Penalty}_{\text{DNS-Only}} = (0.25 \times \text{Resolve}_{\text{avg}}) + (1.20 \times \text{DNSFailRate}_{\%}) + 15.0$$
+$$
+\text{Penalty}_{\text{DNS-Only}} = (0.25 \times \text{Resolve}_{\text{avg}}) + (1.20 \times \text{DNSFailRate}) + 15.0
+$$
 
 $$\text{Score}_{\text{DNS-Only}} = \max\big(1.0,\ \text{round}(100.0 - \text{Penalty}_{\text{DNS-Only}},\ 1)\big)$$
 
