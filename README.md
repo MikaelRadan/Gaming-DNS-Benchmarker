@@ -170,5 +170,5 @@ Gaming-DNS-Benchmarker/
 
 <div align="center">
   <img src="images/MR_logo_clean.png" alt="MR Logo" width="52" />
-  <p>Engineered by <strong><a href="https://github.com/MikaelRadan">Amir Hossein Pourramzan</a></strong></p>
+  <p>Engineered by <strong><a href="https://github.com/MikaelRadan">Mikael Radan </a></strong></p>
 </div>
